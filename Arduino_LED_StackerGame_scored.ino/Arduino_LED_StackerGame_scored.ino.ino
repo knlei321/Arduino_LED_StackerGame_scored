@@ -66,8 +66,7 @@ void drawScore(int score) {
   }
 }
 
-// 【刷新靜態層】
-// 重新繪製已經固定在下方的方塊和分數，避免活動方塊移動時導致背景閃爍
+// 重新繪製已經固定在下方的方塊和分數，優化活動方塊移動時導致背景閃爍
 void refreshStaticLayers() {
   matrix.clear();
   drawScore(score1);
@@ -81,7 +80,7 @@ void refreshStaticLayers() {
   }
 }
 
-// 重置所有遊戲參數
+// 重置所有參數
 void resetGame() {
   BLOCK_WIDTH = 4;
   for (int row = 0; row < HEIGHT; row++) {
@@ -97,7 +96,7 @@ void resetGame() {
   refreshStaticLayers(); 
 }
 
-// 【方塊下放偵測】當按下按鈕時觸發
+// 方塊下放偵測 當按下按鈕時觸發
 void dropBlock() {
   blockMoving = false;
   int currentLayerCount = 0; // 本層成功對齊的數量
@@ -122,7 +121,7 @@ void dropBlock() {
   score1++;
   BLOCK_WIDTH = currentLayerCount;
 
-  // 4. 【動態平移邏輯】當疊到最高點 (23列) 時
+  // 4. 動態平移邏輯 當疊到最高點 (23列) 時
   if (blockRow == 23) {
     // 將最後 8 行的內容搬到最下方 0-7 行，實現畫面滾動效果
     for (int r = 0; r < 8; r++) {
